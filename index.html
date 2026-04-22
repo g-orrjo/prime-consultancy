@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prime — Fractional CRO & Revenue Advisory for Tech Companies</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+  <style>
+    /* ── CSS Variables ── */
+    :root {
+      --bg: #07070b;
+      --bg-surface: #0c0c12;
+      --bg-elevated: #131319;
+      --bg-card: rgba(19, 19, 25, 0.65);
+      --navy: #203A63;
+      --navy-light: #2a4d80;
+      --accent: #00A8E8;
+      --accent-light: #33C1FF;
+      --accent-dim: rgba(0, 168, 232, 0.1);
+      --accent-glow: rgba(0, 168, 232, 0.06);
+      --border: rgba(255, 255, 255, 0.06);
+      --border-hover: rgba(0, 168, 232, 0.18);
+      --text: #eeece7;
+      --text-dim: #8b8780;
+      --text-muted: #555249;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'JetBrains Mono', monospace;
+      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --radius: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ── Header / Nav ── */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(7, 7, 11, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 40px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--text-dim);
+      transition: color 0.3s var(--ease);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-links .btn-nav {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.3s var(--ease);
+    }
+
+    .nav-links .btn-nav:hover {
+      background: var(--accent-light);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .mobile-menu.active { display: flex; }
+
+    .mobile-menu a {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      transition: color 0.3s;
+    }
+
+    .mobile-menu a:hover { color: var(--text); }
+
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* ── Hero Section ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(0, 168, 232, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0, 168, 232, 0.08);
+      border: 1px solid rgba(0, 168, 232, 0.18);
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.36px;
+      color: var(--accent);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .serif-accent {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .hero-description {
+      max-width: 600px;
+      font-size: 1.15rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s var(--ease);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0, 168, 232, 0.25);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-dim);
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      transition: all 0.3s var(--ease);
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Stats */
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: clamp(2rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .stat-number .accent { color: var(--accent); }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.88px;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+      font-weight: 500;
+    }
+
+    /* ── Marquee ── */
+    .marquee-section {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-track span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 0 2rem;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── Services Section ── */
+    .services {
+      padding: 8rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.65px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .services h2 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .services h2 .serif-accent {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .services-description {
+      color: var(--text-dim);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-bottom: 3.5rem;
+      line-height: 1.7;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: all 0.4s var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .service-tags span {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .learn-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: gap 0.3s var(--ease);
+    }
+
+    .learn-more:hover { gap: 0.7rem; }
+
+    .learn-more::after {
+      content: '→';
+    }
+
+    /* ── Value Proposition Section ── */
+    .value-prop {
+      padding: 6rem 2rem;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 30%, var(--navy) 100%);
+      position: relative;
+    }
+
+    .value-prop-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .value-prop .lead-text {
+      color: rgba(238, 236, 231, 0.45);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 700px;
+      margin-bottom: 2rem;
+    }
+
+    .value-prop h2 {
+      font-size: clamp(2rem, 5vw, 2.875rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      max-width: 800px;
+      margin-bottom: 4rem;
+    }
+
+    .value-prop h2 .serif-accent {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .value-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .value-stat {
+      text-align: left;
+    }
+
+    .value-stat .number {
+      font-size: clamp(2rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+    }
+
+    .value-stat .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: rgba(238, 236, 231, 0.35);
+      font-weight: 400;
+      margin-top: 0.25rem;
+    }
+
+    /* ── CTA Section ── */
+    .cta-section {
+      padding: 8rem 2rem;
+      text-align: center;
+    }
+
+    .cta-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.65px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-label::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(2.5rem, 6vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+
+    .cta-section h2 .serif-accent {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .cta-description {
+      color: var(--text-dim);
+      font-size: 1.1rem;
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 4rem 2rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo {
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      max-width: 300px;
+    }
+
+    .footer-col h4 {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-col a {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .footer-col a:hover { color: var(--text); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-bottom .copyright {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .footer-bottom .availability::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .value-stats { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+
+    @media (max-width: 768px) {
+      nav { max-width: 100%; padding: 0 1.25rem; }
+      .nav-links { display: none; }
+      .menu-toggle { display: block; }
+      .logo img { height: 34px; }
+
+      .hero {
+        padding: 6.5rem 1.25rem 2.5rem;
+        min-height: auto;
+      }
+      .hero h1 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
+      .hero-description { font-size: 1rem; margin-bottom: 2rem; }
+      .hero-badge { font-size: 11px; padding: 0.4rem 1rem; margin-bottom: 2rem; }
+      .hero-stats { gap: 1.5rem; }
+      .hero-ctas {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 280px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 3rem;
+      }
+      .hero-ctas .btn-primary,
+      .hero-ctas .btn-secondary {
+        width: 100%;
+        text-align: center;
+        padding: 0.95rem 2rem;
+      }
+
+      .services { padding: 3rem 1.25rem; }
+      .services h2 { font-size: clamp(1.75rem, 7vw, 2.5rem); }
+      .services-description { font-size: 1rem; margin-bottom: 2.5rem; }
+      .service-card { padding: 1.5rem; }
+
+      .value-prop { padding: 3.5rem 1.25rem; }
+      .value-prop h2 { font-size: clamp(1.75rem, 7vw, 2.25rem); margin-bottom: 2.5rem; }
+      .value-prop .lead-text { font-size: 1rem; }
+      .value-stats { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+
+      .cta-section { padding: 4rem 1.25rem; }
+      .cta-section h2 { font-size: clamp(2rem, 8vw, 2.75rem); }
+      .cta-description { font-size: 1rem; }
+      .cta-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 320px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .cta-buttons .btn-primary,
+      .cta-buttons .btn-secondary {
+        width: 100%;
+        text-align: center;
+        padding: 0.95rem 2rem;
+      }
+
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      footer { padding: 3rem 1.25rem 1.5rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+
+      .mobile-menu a { font-size: 1.35rem; padding: 0.5rem 0; }
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding: 6rem 1rem 2rem; }
+      .hero h1 { font-size: 2.25rem; }
+      .hero-stats { flex-direction: column; gap: 1.25rem; }
+      .stat-number { font-size: 1.8rem; }
+      .services { padding: 2.5rem 1rem; }
+      .value-prop { padding: 3rem 1rem; }
+      .cta-section { padding: 3rem 1rem; }
+      footer { padding: 2.5rem 1rem 1.5rem; }
+    }
+
+    /* ── Animations ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero elements visible immediately */
+    .hero .fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="/" class="logo">
+        <img src="logo.svg" alt="Prime">
+      </a>
+      <ul class="nav-links">
+        <li><a href="/services">Services</a></li>
+        <li><a href="/approach">Approach</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/growth-partner">Growth Partner</a></li>
+        <li><a href="/contact" class="btn-nav">Let's Talk</a></li>
+      </ul>
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="toggleMenu()" aria-label="Close menu">&times;</button>
+    <a href="/services" onclick="toggleMenu()">Services</a>
+    <a href="/approach" onclick="toggleMenu()">Approach</a>
+    <a href="/about" onclick="toggleMenu()">About</a>
+    <a href="/growth-partner" onclick="toggleMenu()">Growth Partner</a>
+    <a href="/contact" onclick="toggleMenu()">Contact</a>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-badge">Fractional CRO for Tech Companies</div>
+      <h1 class="fade-in">Follow the<br><span class="serif-accent">process.</span></h1>
+      <p class="hero-description fade-in">Helping technology companies build disciplined commercial organisations that deliver predictable, repeatable revenue growth.</p>
+      <div class="hero-ctas fade-in">
+        <a href="/contact" class="btn-primary">Let's Talk</a>
+        <a href="/services" class="btn-secondary">See How We Help</a>
+      </div>
+      <div class="hero-stats fade-in">
+        <div class="stat">
+          <div class="stat-number">15<span class="accent">+</span></div>
+          <div class="stat-label">Years</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">350<span class="accent">+</span></div>
+          <div class="stat-label">People Led</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">$100<span class="accent">M</span></div>
+          <div class="stat-label">Revenue</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">YoY</div>
+          <div class="stat-label">Growth</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-section">
+      <div class="marquee-track">
+        <span>Revenue Growth</span>
+        <span>Sales Structure</span>
+        <span>Forecasting</span>
+        <span>Pipeline</span>
+        <span>Market Expansion</span>
+        <span>Go-to-Market</span>
+        <span>Commercial Discipline</span>
+        <span>Leadership</span>
+        <span>Revenue Growth</span>
+        <span>Sales Structure</span>
+        <span>Forecasting</span>
+        <span>Pipeline</span>
+        <span>Market Expansion</span>
+        <span>Go-to-Market</span>
+        <span>Commercial Discipline</span>
+        <span>Leadership</span>
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="services">
+      <div class="section-label fade-in">Services</div>
+      <h2 class="fade-in">Three ways to build<br><span class="serif-accent">momentum</span></h2>
+      <p class="services-description fade-in">Whether you need hands-on commercial leadership, a strategic blueprint, or help developing your team — we have a model that fits.</p>
+
+      <div class="services-grid">
+        <!-- Fractional CRO -->
+        <div class="service-card fade-in">
+          <h3>Fractional CRO</h3>
+          <p>Senior commercial leadership embedded in your team, without the full-time overhead. Strategy, execution, and accountability.</p>
+          <div class="service-tags">
+            <span>Revenue strategy &amp; execution</span>
+            <span>Sales team leadership &amp; structure</span>
+            <span>Pipeline &amp; forecast discipline</span>
+            <span>Board &amp; investor reporting</span>
+            <span>Go-to-market planning</span>
+          </div>
+          <a href="/fractional-cro" class="learn-more">Learn more</a>
+        </div>
+
+        <!-- Revenue Strategy -->
+        <div class="service-card fade-in">
+          <h3>Revenue Strategy</h3>
+          <p>Structured advisory engagements that diagnose commercial gaps and deliver actionable roadmaps for growth.</p>
+          <div class="service-tags">
+            <span>Commercial diagnostics</span>
+            <span>Market &amp; segment analysis</span>
+            <span>Pricing &amp; packaging strategy</span>
+            <span>Revenue model design</span>
+            <span>Org design &amp; hiring plans</span>
+            <span>Operational cadence design</span>
+          </div>
+          <a href="/revenue-strategy" class="learn-more">Learn more</a>
+        </div>
+
+        <!-- Leadership Coaching -->
+        <div class="service-card fade-in">
+          <h3>Leadership Coaching</h3>
+          <p>One-to-one coaching for founders, sales leaders, and commercial teams navigating growth transitions.</p>
+          <div class="service-tags">
+            <span>First-time leader development</span>
+            <span>Sales leadership coaching</span>
+            <span>Founder commercial readiness</span>
+            <span>Performance frameworks</span>
+            <span>Team culture &amp; communication</span>
+          </div>
+          <a href="/leadership-coaching" class="learn-more">Learn more</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Proposition -->
+    <section class="value-prop">
+      <div class="value-prop-inner">
+        <p class="lead-text fade-in">Most consultancies deliver slide decks and theory. We've actually done it — at scale, in the trenches, across Europe and Asia.</p>
+        <h2 class="fade-in">We focus on <span class="serif-accent">execution</span>.<br>Real experience.<br>Practical outcomes that <span class="serif-accent">scale</span>.</h2>
+        <div class="value-stats fade-in">
+          <div class="value-stat">
+            <div class="number">350+</div>
+            <div class="label">People Led</div>
+          </div>
+          <div class="value-stat">
+            <div class="number">$100M+</div>
+            <div class="label">Revenue Driven</div>
+          </div>
+          <div class="value-stat">
+            <div class="number">15+</div>
+            <div class="label">Years Experience</div>
+          </div>
+          <div class="value-stat">
+            <div class="number">Global</div>
+            <div class="label">Reach</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="cta-label fade-in">Ready?</div>
+      <h2 class="fade-in">Let's build your<br><span class="serif-accent">revenue engine</span></h2>
+      <p class="cta-description fade-in">Strategic advice, fractional leadership, or coaching. First step is a conversation.</p>
+      <div class="cta-buttons fade-in">
+        <a href="/contact" class="btn-primary">Start a Conversation</a>
+        <a href="mailto:ger@primeconsultancy.com" class="btn-secondary">ger@primeconsultancy.com</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="logo">
+          <img src="logo.svg" alt="Prime">
+        </a>
+        <p>Helping technology companies build commercial organisations that deliver predictable growth.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/fractional-cro">Fractional CRO</a></li>
+          <li><a href="/revenue-strategy">Revenue Strategy</a></li>
+          <li><a href="/leadership-coaching">Leadership Coaching</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/approach">Approach</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:ger@primeconsultancy.com">Email</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="copyright">&copy; 2025 Prime. All rights reserved.</span>
+      <span class="availability">Available for engagements</span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('active');
+    }
+
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

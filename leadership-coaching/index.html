@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leadership Coaching | Prime</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .service-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .service-content .description p {
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    color: var(--text-secondary, #64748b);
+  }
+  .service-sidebar {
+    position: sticky;
+    top: 2rem;
+  }
+  .service-sidebar h3 {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+  }
+  .tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .audience-card {
+    padding: 2rem;
+  }
+  .audience-card h3 {
+    margin-bottom: 0.75rem;
+  }
+  .audience-card p {
+    color: var(--text-secondary, #64748b);
+    line-height: 1.6;
+  }
+  @media (max-width: 768px) {
+    .service-content {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .service-sidebar { position: static; }
+    .service-content .description p { font-size: 0.95rem; }
+    .audience-card { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header><nav><a href="/" class="logo"><img src="/logo.svg" alt="Prime"></a><ul class="nav-links"><li><a href="/services">Services</a></li><li><a href="/approach">Approach</a></li><li><a href="/about">About</a></li><li><a href="/growth-partner">Growth Partner</a></li><li><a href="/contact" class="btn-nav">Let's Talk</a></li></ul><button class="menu-toggle" onclick="toggleMenu()">&#9776;</button></nav></header>
+<div class="mobile-menu" id="mobileMenu"><button class="mobile-close" onclick="toggleMenu()">&times;</button><a href="/services">Services</a><a href="/approach">Approach</a><a href="/about">About</a><a href="/growth-partner">Growth Partner</a><a href="/contact">Contact</a></div>
+
+<section class="page-hero">
+  <nav class="breadcrumb fade-in"><a href="/">Home</a> / <a href="/services">Services</a> / Leadership Coaching</nav>
+  <h1 class="fade-in">Leadership <span class="serif-accent">Coaching</span></h1>
+  <p class="fade-in">Developing founders, sales leaders, and emerging executives to lead high-performing teams with confidence and clarity.</p>
+</section>
+
+<section class="content-section">
+  <h2 class="fade-in">Lead with <span class="serif-accent">confidence</span></h2>
+  <div class="service-content">
+    <div class="description">
+      <p class="fade-in">Leadership coaching at Prime is built for people in commercial roles who are navigating the transition from individual contributor to leader — or from leader to executive. It is practical, direct, and rooted in real-world experience of building and leading sales and revenue teams.</p>
+      <p class="fade-in">The coaching focuses on the challenges that commercial leaders actually face: managing underperformance, building accountability without micromanagement, making strategic decisions under pressure, and developing a leadership style that earns trust and drives results. This is not generic leadership training — it is tailored to your role, your team, and your specific challenges.</p>
+      <p class="fade-in">Sessions are structured but flexible, typically running fortnightly. Between sessions, there is ongoing support for the real-time decisions and situations that arise. The goal is sustainable development — building the skills, habits, and confidence that compound over time and make you a stronger leader in every role you hold.</p>
+    </div>
+    <div class="service-sidebar fade-in">
+      <h3>What's included</h3>
+      <div class="tags-list">
+        <span class="tag">Leadership development</span>
+        <span class="tag">Sales management frameworks</span>
+        <span class="tag">Building team accountability</span>
+        <span class="tag">Strategic decision making</span>
+        <span class="tag">Personal leadership style</span>
+        <span class="tag">Conflict resolution</span>
+        <span class="tag">Performance management</span>
+        <span class="tag">Communication & influence</span>
+      </div>
+      <a href="/contact" class="btn-primary">Discuss</a>
+    </div>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="section-label fade-in">Who it's for</div>
+  <h2 class="fade-in">For leaders at every <span class="serif-accent">stage</span></h2>
+  <div class="grid-3">
+    <div class="card fade-in">
+      <h3>Founders</h3>
+      <p>Founders who are leading commercial teams for the first time and need to develop the skills to manage, motivate, and hold people accountable. The transition from building product to building a team is one of the hardest shifts in a founder's journey.</p>
+    </div>
+    <div class="card fade-in">
+      <h3>Sales Leaders</h3>
+      <p>Sales managers and directors who have been promoted based on individual performance and now need to lead teams effectively. The skills that make a great salesperson are different from those that make a great sales leader — coaching bridges that gap.</p>
+    </div>
+    <div class="card fade-in">
+      <h3>Emerging Executives</h3>
+      <p>High-potential leaders being groomed for VP or C-level roles who need to develop strategic thinking, executive presence, and the ability to influence across the organisation. Preparing for the next level before you get there.</p>
+    </div>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="section-label fade-in">FAQ</div>
+  <h2 class="fade-in">Common <span class="serif-accent">questions</span></h2>
+  <div class="faq-item fade-in">
+    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">How does the coaching practice work?</button>
+    <div class="faq-answer">
+      <p>Coaching engagements typically run for 6 months with fortnightly sessions of 60-90 minutes. Between sessions, you have access to support via email or message for real-time challenges. Each engagement begins with a diagnostic conversation to identify priorities and set clear development goals.</p>
+    </div>
+  </div>
+  <div class="faq-item fade-in">
+    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Is it one-on-one or team coaching?</button>
+    <div class="faq-answer">
+      <p>Both are available. One-on-one coaching is the most common format and allows for deep, personalised development. Team coaching is effective for leadership teams that need to improve how they work together, make decisions, and hold each other accountable. The right format depends on your goals.</p>
+    </div>
+  </div>
+  <div class="faq-item fade-in">
+    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What makes this different from other coaching?</button>
+    <div class="faq-answer">
+      <p>This coaching is delivered by someone who has built and led commercial teams — not by a career coach or therapist. The advice is grounded in real experience of the challenges you face: hitting revenue targets, managing pipelines, developing salespeople, and navigating the politics of growing organisations. It is practical, direct, and commercially focused.</p>
+    </div>
+  </div>
+  <div class="faq-item fade-in">
+    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Can coaching be combined with other services?</button>
+    <div class="faq-answer">
+      <p>Absolutely. Coaching often complements a Fractional CRO or Revenue Strategy engagement. For example, a founder receiving coaching while a Fractional CRO builds the commercial operation creates a powerful combination — the business gets immediate commercial leadership while the founder develops the skills to eventually take the reins.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section"><div class="cta-label fade-in">Ready?</div><h2 class="fade-in">Let's build your<br><span class="serif-accent">revenue engine</span></h2><p class="cta-description fade-in">Strategic advice, fractional leadership, or coaching. First step is a conversation.</p><div class="cta-buttons fade-in"><a href="/contact" class="btn-primary">Start a Conversation</a><a href="mailto:ger@primeconsultancy.com" class="btn-secondary">ger@primeconsultancy.com</a></div></section>
+
+<footer><div class="footer-top"><div class="footer-brand"><a href="/" class="logo"><img src="/logo.svg" alt="Prime"></a><p>Helping technology companies build commercial organisations that deliver predictable growth.</p></div><div class="footer-col"><h4>Services</h4><ul><li><a href="/fractional-cro">Fractional CRO</a></li><li><a href="/revenue-strategy">Revenue Strategy</a></li><li><a href="/leadership-coaching">Leadership Coaching</a></li></ul></div><div class="footer-col"><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/approach">Approach</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h4>Connect</h4><ul><li><a href="mailto:ger@primeconsultancy.com">Email</a></li><li><a href="#">LinkedIn</a></li></ul></div></div><div class="footer-bottom"><span class="copyright">&copy; 2025 Prime. All rights reserved.</span><span class="availability">Available for engagements</span></div></footer>
+<script>function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('active')}const observer=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&e.target.classList.add('visible')})},{threshold:.01,rootMargin:'0px 0px -20px 0px'});document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));</script>
+
+</body>
+</html>

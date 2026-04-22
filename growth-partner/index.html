@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Growth Partner | Prime + ORRJO</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .partnership-card h3 {
+      margin-bottom: 0.25rem;
+    }
+
+    .partnership-card .card-partner {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent, #6366f1);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .partnership-card .card-description {
+      margin-bottom: 1.5rem;
+      color: var(--text-secondary, #64748b);
+      line-height: 1.7;
+    }
+
+    .partnership-card .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .orrjo-pillars .card h3 {
+      margin-bottom: 1rem;
+    }
+
+    .orrjo-pillars .card p {
+      color: var(--text-secondary, #64748b);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .orrjo-pillars .card .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .orrjo-aside {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .orrjo-aside-inner {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 2.5rem 0;
+    }
+
+    .orrjo-aside p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .orrjo-aside a {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .orrjo-aside a:hover {
+      color: var(--accent);
+    }
+
+    .orrjo-aside a svg {
+      width: 12px;
+      height: 12px;
+      margin-left: 4px;
+      vertical-align: middle;
+      opacity: 0.5;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .orrjo-aside a:hover svg {
+      opacity: 1;
+      transform: translateX(2px);
+    }
+
+    @media (max-width: 768px) {
+      .orrjo-aside { padding: 2rem 1.25rem; }
+      .orrjo-aside p { font-size: 0.9rem; }
+      .partnership-card .card-partner { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header><nav><a href="/" class="logo"><img src="/logo.svg" alt="Prime"></a><ul class="nav-links"><li><a href="/services">Services</a></li><li><a href="/approach">Approach</a></li><li><a href="/about">About</a></li><li><a href="/growth-partner">Growth Partner</a></li><li><a href="/contact" class="btn-nav">Let's Talk</a></li></ul><button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">&#9776;</button></nav></header>
+<div class="mobile-menu" id="mobileMenu"><button class="mobile-close" onclick="toggleMenu()" aria-label="Close menu">&times;</button><a href="/services">Services</a><a href="/approach">Approach</a><a href="/about">About</a><a href="/growth-partner">Growth Partner</a><a href="/contact">Contact</a></div>
+
+<section class="page-hero">
+  <div class="breadcrumb fade-in">Home / Growth Partner</div>
+  <h1 class="fade-in">Growth <span class="serif-accent">Partner</span></h1>
+  <p class="fade-in">Strategy from Prime. Execution from ORRJO. One integrated growth engine built for technology companies scaling globally.</p>
+</section>
+
+<section class="content-section">
+  <div class="section-label fade-in">The Model</div>
+  <h2 class="fade-in">Two teams. One <span class="serif-accent">outcome.</span></h2>
+  <p class="fade-in">Prime defines the commercial strategy. ORRJO executes the creative and demand generation. Your business gets a complete growth function without building it all in-house.</p>
+  <div class="grid-2">
+    <div class="card partnership-card fade-in">
+      <h3>Strategy</h3>
+      <div class="card-partner">Prime</div>
+      <p class="card-description">Commercial architecture, revenue planning, market positioning, go-to-market strategy, sales structure and leadership. Owned and led by Ger Gallagher.</p>
+      <div class="card-tags">
+        <span class="tag">Revenue strategy and planning</span>
+        <span class="tag">Go-to-market design</span>
+        <span class="tag">Commercial team structure</span>
+        <span class="tag">Pipeline and forecast models</span>
+        <span class="tag">Board and investor reporting</span>
+      </div>
+    </div>
+    <div class="card partnership-card fade-in">
+      <h3>Execution</h3>
+      <div class="card-partner">ORRJO</div>
+      <p class="card-description">Design, demand generation and lead generation. The execution layer that turns strategy into pipeline, meetings and revenue.</p>
+      <div class="card-tags">
+        <span class="tag">Brand and design studio</span>
+        <span class="tag">Demand generation campaigns</span>
+        <span class="tag">Outbound lead generation</span>
+        <span class="tag">Content and creative production</span>
+        <span class="tag">Marketing automation and reporting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section orrjo-pillars">
+  <div class="section-label fade-in">What ORRJO <span class="serif-accent">delivers</span></div>
+  <h2 class="fade-in">What ORRJO <span class="serif-accent">delivers</span></h2>
+  <p class="fade-in">Three execution pillars that plug directly into the strategy Prime builds for your business.</p>
+  <div class="grid-3">
+    <div class="card fade-in">
+      <h3>Design Studio</h3>
+      <p>Brand identity, web design, pitch decks, sales collateral and visual systems. Everything your commercial team needs to look credible and convert.</p>
+      <div class="card-tags">
+        <span class="tag">Brand identity and guidelines</span>
+        <span class="tag">Website design and build</span>
+        <span class="tag">Pitch decks and proposals</span>
+        <span class="tag">Sales enablement materials</span>
+      </div>
+    </div>
+    <div class="card fade-in">
+      <h3>Demand Generation</h3>
+      <p>Campaigns that build awareness, educate your market and drive inbound pipeline. Content, paid media, SEO and marketing automation working together.</p>
+      <div class="card-tags">
+        <span class="tag">Content marketing and SEO</span>
+        <span class="tag">Paid media and retargeting</span>
+        <span class="tag">Email nurture sequences</span>
+        <span class="tag">Marketing automation setup</span>
+      </div>
+    </div>
+    <div class="card fade-in">
+      <h3>Lead Generation</h3>
+      <p>Targeted outbound campaigns that fill your pipeline with qualified meetings. Research, messaging, multi-channel outreach and appointment setting.</p>
+      <div class="card-tags">
+        <span class="tag">ICP research and list building</span>
+        <span class="tag">Multi-channel outbound sequences</span>
+        <span class="tag">Appointment setting</span>
+        <span class="tag">CRM integration and reporting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="orrjo-aside fade-in">
+  <div class="orrjo-aside-inner">
+    <p>ORRJO is a growth agency for B2B technology companies — combining brand, demand generation and outbound into a single execution partner.</p>
+    <a href="https://orrjo.com" target="_blank" rel="noopener">orrjo.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></a>
+  </div>
+</div>
+
+<section class="value-prop">
+  <div class="value-prop-inner">
+    <p class="lead-text fade-in">Most companies either have a strategy with no execution, or execution with no strategy. This partnership removes that gap entirely.</p>
+    <h2 class="fade-in">Strategy without execution is a <span class="serif-accent">slide deck</span>.<br>Execution without strategy is <span class="serif-accent">noise</span>.</h2>
+    <div class="value-stats fade-in">
+      <div class="value-stat">
+        <span class="value-stat-number">1</span>
+        <span class="value-stat-label">Partnership</span>
+      </div>
+      <div class="value-stat">
+        <span class="value-stat-number">2</span>
+        <span class="value-stat-label">Expert Teams</span>
+      </div>
+      <div class="value-stat">
+        <span class="value-stat-number">Full</span>
+        <span class="value-stat-label">Growth Engine</span>
+      </div>
+      <div class="value-stat">
+        <span class="value-stat-number">Global</span>
+        <span class="value-stat-label">Reach</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-label fade-in">Ready?</div>
+  <h2 class="fade-in">Let's build your<br><span class="serif-accent">growth engine</span></h2>
+  <p class="cta-description fade-in">Strategy and execution, aligned from day one. Start with a conversation.</p>
+  <div class="cta-buttons fade-in"><a href="/contact" class="btn-primary">Start a Conversation</a><a href="mailto:ger@primeconsultancy.com" class="btn-secondary">ger@primeconsultancy.com</a></div>
+</section>
+
+<footer><div class="footer-top"><div class="footer-brand"><a href="/" class="logo"><img src="/logo.svg" alt="Prime"></a><p>Helping technology companies build commercial organisations that deliver predictable growth.</p></div><div class="footer-col"><h4>Services</h4><ul><li><a href="/fractional-cro">Fractional CRO</a></li><li><a href="/revenue-strategy">Revenue Strategy</a></li><li><a href="/leadership-coaching">Leadership Coaching</a></li></ul></div><div class="footer-col"><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/approach">Approach</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h4>Connect</h4><ul><li><a href="mailto:ger@primeconsultancy.com">Email</a></li><li><a href="#">LinkedIn</a></li></ul></div></div><div class="footer-bottom"><span class="copyright">&copy; 2025 Prime. All rights reserved.</span><span class="availability">Available for engagements</span></div></footer>
+<script>function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('active')}const observer=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&e.target.classList.add('visible')})},{threshold:.01,rootMargin:'0px 0px -20px 0px'});document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));</script>
+
+</body>
+</html>

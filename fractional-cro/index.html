@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fractional CRO | Prime</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .service-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .service-content .description p {
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    color: var(--text-secondary, #64748b);
+  }
+  .service-sidebar {
+    position: sticky;
+    top: 2rem;
+  }
+  .service-sidebar h3 {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+  }
+  .tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .audience-card {
+    padding: 2rem;
+  }
+  .audience-card h3 {
+    margin-bottom: 0.75rem;
+  }
+  .audience-card p {
+    color: var(--text-secondary, #64748b);
+    line-height: 1.6;
+  }
+  @media (max-width: 768px) {
+    .service-content {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .service-sidebar { position: static; }
+    .service-content .description p { font-size: 0.95rem; }
+    .audience-card { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header><nav><a href="/" class="logo"><img src="/logo.svg" alt="Prime"></a><ul class="nav-links"><li><a href="/services">Services</a></li><li><a href="/approach">Approach</a></li><li><a href="/about">About</a></li><li><a href="/growth-partner">Growth Partner</a></li><li><a href="/contact" class="btn-nav">Let's Talk</a></li></ul><button class="menu-toggle" onclick="toggleMenu()">&#9776;</button></nav></header>
+<div class="mobile-menu" id="mobileMenu"><button class="mobile-close" onclick="toggleMenu()">&times;</button><a href="/services">Services</a><a href="/approach">Approach</a><a href="/about">About</a><a href="/growth-partner">Growth Partner</a><a href="/contact">Contact</a></div>
+
+<section class="page-hero">
+  <nav class="breadcrumb fade-in"><a href="/">Home</a> / <a href="/services">Services</a> / Fractional CRO</nav>
+  <h1 class="fade-in">Fractional <span class="serif-accent">CRO</span></h1>
+  <p class="fade-in">Senior commercial leadership on a part-time basis. For companies where revenue growth has become inconsistent or sales teams need structure.</p>
+</section>
+
+<section class="content-section">
+  <div class="service-content">
+    <div class="description">
+      <p class="fade-in">A Fractional CRO brings senior commercial leadership to your business without the cost or commitment of a full-time hire. This is not advisory work delivered from the outside — it is hands-on leadership embedded within your team, driving revenue strategy and execution on a day-to-day basis.</p>
+      <p class="fade-in">Most companies reach a point where the founder or CEO can no longer manage commercial operations alone. Sales processes are informal, forecasting is unreliable, and growth becomes inconsistent. A Fractional CRO steps in to bring structure, accountability, and strategic direction to the entire revenue function — from pipeline management to team development to board reporting.</p>
+      <p class="fade-in">The engagement is designed to build a commercial organisation that can operate independently. The goal is not dependency — it is to create the systems, processes, and leadership capability that allow your revenue engine to scale predictably, whether that means hiring a full-time CRO eventually or developing internal leaders to take the reins.</p>
+    </div>
+    <div class="service-sidebar fade-in">
+      <h3>What's included</h3>
+      <div class="tags-list">
+        <span class="tag">Defining commercial strategy</span>
+        <span class="tag">Structuring the sales organisation</span>
+        <span class="tag">Revenue targets & forecasting models</span>
+        <span class="tag">Pipeline management & improvement</span>
+        <span class="tag">Marketing sales & CS alignment</span>
+        <span class="tag">Hiring & onboarding support</span>
+        <span class="tag">Board & investor reporting</span>
+      </div>
+      <a href="/contact" class="btn-primary">Discuss</a>
+    </div>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="section-label fade-in">Who it's for</div>
+  <h2 class="fade-in">Built for companies ready to <span class="serif-accent">scale</span></h2>
+  <div class="grid-3">
+    <div class="card fade-in">
+      <h3>Funded Startups</h3>
+      <p>Post-seed or Series A companies that have found product-market fit and now need experienced commercial leadership to build a repeatable sales motion and hit growth targets set by investors.</p>
+    </div>
+    <div class="card fade-in">
+      <h3>Scale-Ups</h3>
+      <p>Companies in the growth phase that have outgrown their initial sales approach. Revenue is coming in but it is inconsistent, processes are informal, and the team needs structure and strategic direction.</p>
+    </div>
+    <div class="card fade-in">
+      <h3>PE-Backed</h3>
+      <p>Private equity portfolio companies where commercial performance needs to accelerate. Often following acquisition, these businesses need rapid assessment and restructuring of the revenue function to deliver on investment theses.</p>
+    </div>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="section-label fade-in">FAQ</div>
+  <h2 class="fade-in">Common <span class="serif-accent">questions</span></h2>
+  <div class="faq-item fade-in">
+    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">How does a Fractional CRO engagement typically work?</button>
+    <div class="faq-answer">
+      <p>Engagements are typically 2-3 days per week, embedded within your team. The first phase focuses on understanding your current commercial operation, then we move quickly into defining strategy and building the structure needed for growth. Most engagements run 6-12 months.</p>
+    </div>
+  </div>
+  <div class="faq-item fade-in">
+    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What size company is this right for?</button>
+    <div class="faq-answer">
+      <p>Typically companies with 20-200 employees that have achieved product-market fit but need experienced commercial leadership to build a scalable revenue engine. This includes funded startups, scale-ups, and PE-backed businesses.</p>
+    </div>
+  </div>
+  <div class="faq-item fade-in">
+    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">How is this different from a consultant?</button>
+    <div class="faq-answer">
+      <p>A Fractional CRO is embedded in your team as a leader, not an advisor. They attend your leadership meetings, manage your sales team, and are accountable for revenue outcomes — not just recommendations.</p>
+    </div>
+  </div>
+  <div class="faq-item fade-in">
+    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What does it cost?</button>
+    <div class="faq-answer">
+      <p>Fractional CRO engagements are typically priced on a monthly retainer based on the number of days per week. This is significantly less than a full-time CRO hire while delivering the same strategic leadership.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section"><div class="cta-label fade-in">Ready?</div><h2 class="fade-in">Let's build your<br><span class="serif-accent">revenue engine</span></h2><p class="cta-description fade-in">Strategic advice, fractional leadership, or coaching. First step is a conversation.</p><div class="cta-buttons fade-in"><a href="/contact" class="btn-primary">Start a Conversation</a><a href="mailto:ger@primeconsultancy.com" class="btn-secondary">ger@primeconsultancy.com</a></div></section>
+
+<footer><div class="footer-top"><div class="footer-brand"><a href="/" class="logo"><img src="/logo.svg" alt="Prime"></a><p>Helping technology companies build commercial organisations that deliver predictable growth.</p></div><div class="footer-col"><h4>Services</h4><ul><li><a href="/fractional-cro">Fractional CRO</a></li><li><a href="/revenue-strategy">Revenue Strategy</a></li><li><a href="/leadership-coaching">Leadership Coaching</a></li></ul></div><div class="footer-col"><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/approach">Approach</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h4>Connect</h4><ul><li><a href="mailto:ger@primeconsultancy.com">Email</a></li><li><a href="#">LinkedIn</a></li></ul></div></div><div class="footer-bottom"><span class="copyright">&copy; 2025 Prime. All rights reserved.</span><span class="availability">Available for engagements</span></div></footer>
+<script>function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('active')}const observer=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&e.target.classList.add('visible')})},{threshold:.01,rootMargin:'0px 0px -20px 0px'});document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));</script>
+
+</body>
+</html>

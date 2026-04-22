@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Gerard Gallagher | Prime — Fractional CRO</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    /* ── Bio Intro ── */
+    .bio-intro {
+      padding: 5rem 0 0;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .bio-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+      padding: 0 2rem;
+    }
+
+    .bio-left {
+      position: sticky;
+      top: 100px;
+    }
+
+    .bio-name {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .bio-role {
+      font-size: 1rem;
+      color: var(--text-dim);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .bio-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .bio-accent-line {
+      width: 48px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+
+    .bio-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+      border-left: 2px solid var(--accent);
+      padding-left: 1.25rem;
+    }
+
+    .bio-right p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-dim);
+      margin-bottom: 1.25rem;
+    }
+
+    .bio-right p:first-child {
+      font-size: 1.15rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── Stats Strip ── */
+    .stats-strip {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .stat-item {
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 20%;
+      height: 60%;
+      width: 1px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-number span {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ── Mission Block ── */
+    .mission-block {
+      padding: 4rem 2rem 5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .mission-block .section-label {
+      margin-bottom: 1.5rem;
+    }
+
+    .mission-text {
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .mission-text em {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    /* ── Who We Work With ── */
+    .who-section {
+      padding: 5rem 0;
+    }
+
+    .who-section .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3rem;
+    }
+
+    .who-section .section-header p {
+      margin-top: 1rem;
+      color: var(--text-dim);
+    }
+
+    .who-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .who-card {
+      background: var(--bg-surface);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .who-card:hover {
+      border-color: rgba(0,168,232,0.2);
+      transform: translateY(-2px);
+    }
+
+    .who-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(0,168,232,0.08);
+      border: 1px solid rgba(0,168,232,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      color: var(--accent);
+    }
+
+    .who-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .who-card p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .bio-intro-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .bio-left { position: static; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2)::after { display: none; }
+      .stat-item:nth-child(1), .stat-item:nth-child(2) {
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      .who-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .bio-intro { padding: 2.5rem 0 0; }
+      .bio-intro-grid { padding: 0 1.25rem; gap: 1.5rem; }
+      .bio-name { font-size: 2.25rem; }
+      .bio-right p { font-size: 0.95rem; }
+      .bio-right p:first-child { font-size: 1.05rem; }
+      .bio-quote { font-size: 1.1rem; }
+      .stats-strip { padding: 2.5rem 1.25rem; }
+      .stat-item { padding: 1.75rem 1.25rem; }
+      .stat-number { font-size: 2rem; }
+      .mission-block { padding: 2.5rem 1.25rem 3rem; }
+      .mission-text { font-size: 1.25rem; }
+      .who-section { padding: 3rem 0; }
+      .who-grid { padding: 0 1.25rem; }
+      .who-card { padding: 1.5rem 1.25rem; }
+    }
+
+    @media (max-width: 480px) {
+      .bio-intro-grid { padding: 0 1rem; }
+      .bio-name { font-size: 1.85rem; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-item { padding: 1.5rem 1rem; }
+      .stat-number { font-size: 1.75rem; }
+      .who-grid { grid-template-columns: 1fr; padding: 0 1rem; }
+      .mission-text { font-size: 1.1rem; }
+      .mission-block { padding: 2rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="/" class="logo"><img src="/logo.svg" alt="Prime"></a>
+    <ul class="nav-links">
+      <li><a href="/services">Services</a></li>
+      <li><a href="/approach">Approach</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/growth-partner">Growth Partner</a></li>
+      <li><a href="/contact" class="btn-nav">Let's Talk</a></li>
+    </ul>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()" aria-label="Close menu">&times;</button>
+  <a href="/services">Services</a><a href="/approach">Approach</a><a href="/about">About</a><a href="/growth-partner">Growth Partner</a><a href="/contact">Contact</a>
+</div>
+
+<main>
+  <section class="page-hero">
+    <div class="breadcrumb fade-in">Home / About</div>
+    <h1 class="fade-in">Built on real <span class="serif-accent">experience</span></h1>
+    <p class="fade-in">15+ years building and scaling revenue organisations across Europe and Asia.</p>
+  </section>
+
+  <!-- Bio Section -->
+  <section class="bio-intro">
+    <div class="bio-intro-grid">
+      <div class="bio-left fade-in">
+        <h2 class="bio-name"><span class="serif-accent">Ger</span> Gallagher</h2>
+        <p class="bio-role">Founder & Fractional CRO</p>
+        <div class="bio-tags">
+          <span class="tag">Radius Telematics</span>
+          <span class="tag">Verizon Connect</span>
+        </div>
+        <div class="bio-accent-line"></div>
+        <p class="bio-quote">Building repeatable revenue engines for technology companies ready to scale.</p>
+      </div>
+      <div class="bio-right fade-in">
+        <p>Gerard Gallagher is a senior commercial leader with more than 15 years of experience building and scaling revenue organisations across Europe and Asia.</p>
+        <p>He has held executive leadership roles within the telematics and connected mobility sector, including Chief Revenue Officer at Radius Telematics and senior leadership positions within Verizon Connect.</p>
+        <p>Prime was created for companies that need senior commercial leadership without hiring a full-time executive. Whether through fractional CRO leadership, strategic advisory, or coaching — the focus is always the same: building a repeatable revenue engine.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Strip -->
+  <section class="stats-strip">
+    <div class="stats-grid">
+      <div class="stat-item fade-in">
+        <div class="stat-number">350<span>+</span></div>
+        <div class="stat-label">People Led</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-number">&euro;85<span>M</span></div>
+        <div class="stat-label">Revenue</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-number">15<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-number">YoY</div>
+        <div class="stat-label">Double-Digit Growth</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="mission-block">
+    <div class="section-label fade-in">The Mission</div>
+    <p class="mission-text fade-in">Helping technology companies build disciplined commercial organisations that deliver <em>predictable, repeatable</em> revenue growth.</p>
+  </section>
+
+  <!-- Who We Work With -->
+  <section class="content-section who-section">
+    <div class="section-header">
+      <div class="section-label fade-in">Who We Work With</div>
+      <h2 class="fade-in">Built for companies ready to <span class="serif-accent">scale</span></h2>
+      <p class="fade-in">We work with technology companies at inflection points — where stronger commercial leadership and structure can unlock the next stage of growth.</p>
+    </div>
+    <div class="who-grid">
+      <div class="who-card fade-in">
+        <div class="who-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 8h2m2 0h2"/><path d="M7 11h6"/></svg></div>
+        <h3>Tech Companies</h3>
+        <p>B2B technology businesses looking to build or restructure their commercial organisation for scalable, predictable revenue growth.</p>
+      </div>
+      <div class="who-card fade-in">
+        <div class="who-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h3>Founder-Led</h3>
+        <p>Founder-led companies transitioning from founder-driven sales to a structured, repeatable go-to-market engine.</p>
+      </div>
+      <div class="who-card fade-in">
+        <div class="who-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></svg></div>
+        <h3>PE-Backed</h3>
+        <p>Private equity portfolio companies that need experienced commercial leadership to accelerate value creation post-investment.</p>
+      </div>
+      <div class="who-card fade-in">
+        <div class="who-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Leadership Teams</h3>
+        <p>Executive teams seeking strategic guidance, coaching, or a senior commercial partner to complement existing leadership.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-label fade-in">Ready?</div>
+    <h2 class="fade-in">Let's build your<br><span class="serif-accent">revenue engine</span></h2>
+    <p class="cta-description fade-in">Strategic advice, fractional leadership, or coaching. First step is a conversation.</p>
+    <div class="cta-buttons fade-in">
+      <a href="/contact" class="btn-primary">Start a Conversation</a>
+      <a href="mailto:ger@primeconsultancy.com" class="btn-secondary">ger@primeconsultancy.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand"><a href="/" class="logo"><img src="/logo.svg" alt="Prime"></a><p>Helping technology companies build commercial organisations that deliver predictable growth.</p></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="/fractional-cro">Fractional CRO</a></li><li><a href="/revenue-strategy">Revenue Strategy</a></li><li><a href="/leadership-coaching">Leadership Coaching</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/approach">Approach</a></li><li><a href="/contact">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Connect</h4><ul><li><a href="mailto:ger@primeconsultancy.com">Email</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span class="copyright">&copy; 2025 Prime. All rights reserved.</span><span class="availability">Available for engagements</span></div>
+</footer>
+<script>
+  function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('active'); }
+  const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

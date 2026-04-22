@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revenue Strategy | Prime</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .service-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .service-content .description p {
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    color: var(--text-secondary, #64748b);
+  }
+  .service-sidebar {
+    position: sticky;
+    top: 2rem;
+  }
+  .service-sidebar h3 {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+  }
+  .tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .audience-card {
+    padding: 2rem;
+  }
+  .audience-card h3 {
+    margin-bottom: 0.75rem;
+  }
+  .audience-card p {
+    color: var(--text-secondary, #64748b);
+    line-height: 1.6;
+  }
+  @media (max-width: 768px) {
+    .service-content {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .service-sidebar { position: static; }
+    .service-content .description p { font-size: 0.95rem; }
+    .audience-card { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header><nav><a href="/" class="logo"><img src="/logo.svg" alt="Prime"></a><ul class="nav-links"><li><a href="/services">Services</a></li><li><a href="/approach">Approach</a></li><li><a href="/about">About</a></li><li><a href="/growth-partner">Growth Partner</a></li><li><a href="/contact" class="btn-nav">Let's Talk</a></li></ul><button class="menu-toggle" onclick="toggleMenu()">&#9776;</button></nav></header>
+<div class="mobile-menu" id="mobileMenu"><button class="mobile-close" onclick="toggleMenu()">&times;</button><a href="/services">Services</a><a href="/approach">Approach</a><a href="/about">About</a><a href="/growth-partner">Growth Partner</a><a href="/contact">Contact</a></div>
+
+<section class="page-hero">
+  <nav class="breadcrumb fade-in"><a href="/">Home</a> / <a href="/services">Services</a> / Revenue Strategy</nav>
+  <h1 class="fade-in">Revenue <span class="serif-accent">Strategy</span></h1>
+  <p class="fade-in">Strategic advisory focused on practical outcomes. For companies facing specific commercial challenges that need expert guidance.</p>
+</section>
+
+<section class="content-section">
+  <h2 class="fade-in">Practical strategy, not <span class="serif-accent">theory</span></h2>
+  <div class="service-content">
+    <div class="description">
+      <p class="fade-in">Revenue strategy work at Prime is built around practical outcomes, not slide decks that sit on a shelf. Every engagement starts with a deep understanding of your business — your market, your customers, your team, and your commercial reality — and produces a clear, actionable plan that your team can execute.</p>
+      <p class="fade-in">Whether you are entering a new market, restructuring your commercial model, or preparing for investment, the work is tailored to your specific situation. There are no off-the-shelf frameworks or generic playbooks. The strategy is built around what will actually work for your business, your stage, and your ambitions.</p>
+      <p class="fade-in">The output is not just a document — it is a working plan with clear priorities, defined metrics, and a realistic timeline. Where needed, ongoing advisory support ensures the strategy translates into execution. The goal is always commercial impact, not intellectual exercise.</p>
+    </div>
+    <div class="service-sidebar fade-in">
+      <h3>What's included</h3>
+      <div class="tags-list">
+        <span class="tag">Go-to-market strategy</span>
+        <span class="tag">Pricing & commercial models</span>
+        <span class="tag">Market expansion planning</span>
+        <span class="tag">Sales process design</span>
+        <span class="tag">Partner & channel strategy</span>
+        <span class="tag">Commercial due diligence</span>
+        <span class="tag">Competitive positioning</span>
+      </div>
+      <a href="/contact" class="btn-primary">Discuss</a>
+    </div>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="section-label fade-in">Who it's for</div>
+  <h2 class="fade-in">For companies at a <span class="serif-accent">turning point</span></h2>
+  <div class="grid-3">
+    <div class="card fade-in">
+      <h3>Market Entry</h3>
+      <p>Entering new markets or geographies and need a clear go-to-market strategy that accounts for competitive dynamics, pricing, positioning, and channel approach. Get it right from the start rather than learning expensive lessons.</p>
+    </div>
+    <div class="card fade-in">
+      <h3>Revenue Restructuring</h3>
+      <p>Restructuring revenue models or commercial operations to improve predictability, margins, or scalability. Whether transitioning to subscription, optimising pricing, or redesigning the sales process, the work is grounded in commercial reality.</p>
+    </div>
+    <div class="card fade-in">
+      <h3>Investment Preparation</h3>
+      <p>Preparing for investment rounds, acquisitions, or exits where a credible commercial strategy and revenue narrative are essential. Investors want to see a clear path to growth — this work builds that story with substance behind it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="section-label fade-in">FAQ</div>
+  <h2 class="fade-in">Common <span class="serif-accent">questions</span></h2>
+  <div class="faq-item fade-in">
+    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">How long does a strategy engagement take?</button>
+    <div class="faq-answer">
+      <p>Typically 4-8 weeks depending on scope. Some focused engagements — such as pricing strategy or competitive positioning — can be completed in 2-3 weeks. Broader go-to-market or commercial transformation work usually requires the full 8 weeks to do properly.</p>
+    </div>
+  </div>
+  <div class="faq-item fade-in">
+    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Can you help with implementation?</button>
+    <div class="faq-answer">
+      <p>Yes. Many strategy engagements evolve into ongoing advisory relationships where we support implementation, track progress against the plan, and adjust as the market responds. Strategy without execution is just theory — and that is not how we work.</p>
+    </div>
+  </div>
+  <div class="faq-item fade-in">
+    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What industries do you work with?</button>
+    <div class="faq-answer">
+      <p>Primarily technology companies — SaaS, telematics, connected mobility, and data platforms. The common thread is B2B companies with complex sales cycles where commercial strategy directly impacts growth trajectory. If your business sells to other businesses, the frameworks and experience are highly transferable.</p>
+    </div>
+  </div>
+  <div class="faq-item fade-in">
+    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Do you work with early-stage companies?</button>
+    <div class="faq-answer">
+      <p>Yes, particularly those with initial traction who need to formalise their commercial approach. Early-stage companies often benefit most from strategic guidance because the decisions made now — around pricing, positioning, and sales process — set the foundation for everything that follows.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section"><div class="cta-label fade-in">Ready?</div><h2 class="fade-in">Let's build your<br><span class="serif-accent">revenue engine</span></h2><p class="cta-description fade-in">Strategic advice, fractional leadership, or coaching. First step is a conversation.</p><div class="cta-buttons fade-in"><a href="/contact" class="btn-primary">Start a Conversation</a><a href="mailto:ger@primeconsultancy.com" class="btn-secondary">ger@primeconsultancy.com</a></div></section>
+
+<footer><div class="footer-top"><div class="footer-brand"><a href="/" class="logo"><img src="/logo.svg" alt="Prime"></a><p>Helping technology companies build commercial organisations that deliver predictable growth.</p></div><div class="footer-col"><h4>Services</h4><ul><li><a href="/fractional-cro">Fractional CRO</a></li><li><a href="/revenue-strategy">Revenue Strategy</a></li><li><a href="/leadership-coaching">Leadership Coaching</a></li></ul></div><div class="footer-col"><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/approach">Approach</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h4>Connect</h4><ul><li><a href="mailto:ger@primeconsultancy.com">Email</a></li><li><a href="#">LinkedIn</a></li></ul></div></div><div class="footer-bottom"><span class="copyright">&copy; 2025 Prime. All rights reserved.</span><span class="availability">Available for engagements</span></div></footer>
+<script>function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('active')}const observer=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&e.target.classList.add('visible')})},{threshold:.01,rootMargin:'0px 0px -20px 0px'});document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));</script>
+
+</body>
+</html>
